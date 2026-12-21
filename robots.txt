@@ -3,3 +3,4 @@ Allow: /
 Disallow: /site-1/yonetici.html
 
 Sitemap: https://baris-ogretmen.github.io/site-1/sitemap.xml
+Sitemap: https://baris-ogretmen.github.io/sitemap.xml
