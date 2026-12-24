@@ -1,0 +1,32 @@
+name: Özgün kayıt yedeği (şifreli)
+on:
+  schedule:
+    - cron: '7,37 * * * *'
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['.github/kayit/**', '.github/workflows/ozgun-kayit-yedek.yml']
+permissions:
+  contents: write
+concurrency: ozgun-kayit-yedek
+jobs:
+  yedek:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - name: Etkinlik geçti mi
+        id: tarih
+        run: if [ "$(date -u +%Y%m%d)" -le 20270110 ]; then echo "acik=1" >> "$GITHUB_OUTPUT"; fi
+      - uses: actions/checkout@v4
+        if: steps.tarih.outputs.acik
+      - name: Oku ve tek commitlik yedek dalına koy
+        if: steps.tarih.outputs.acik
+        env:
+          TOKEN: ${{ github.token }}
+        run: |
+          mkdir /tmp/y && python3 .github/kayit/yedek.py /tmp/y/yedek.json
+          [ -f /tmp/y/yedek.json ] || exit 0
+          cd /tmp/y && git init -q -b ozgun-kayit-yedek
+          git config user.name "kayit-yedek" && git config user.email "actions@github.com"
+          git add yedek.json && git commit -qm "Sifreli kayit yedegi"
+          git push -qf "https://x-access-token:$TOKEN@github.com/$GITHUB_REPOSITORY.git" ozgun-kayit-yedek
