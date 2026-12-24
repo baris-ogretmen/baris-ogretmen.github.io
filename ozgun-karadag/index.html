@@ -126,7 +126,7 @@ input:focus,select:focus{border-color:var(--mor);outline:3px solid #6c4a9c33;out
 <div id="tamam" tabindex="-1" hidden><div class="tuval" id="tuval2"></div><h2>Kaydınız alındı</h2><p>Teşekkür ederiz. Tuvaliniz sizi bekliyor olacak.</p><div class="ozet" id="ozet"></div>
 <p><b>9 Ocak Cumartesi, 11.00–12.30</b><br>Okulumuz Etkinlik Alanı</p>
 <p class="yalniz"><b>Bu buluşma yalnızca velilerimiz içindir.</b> Etkinliğe çocuklarınızı getirmemenizi rica ederiz.</p>
-<a class="dugme" href="workshop.ics">Takvimime ekle</a><button class="dugme ince" id="yeniden" type="button">Başka bir veliyi kaydet</button></div>
+<a class="dugme" id="wp2" target="_blank" rel="noopener">Özgün Hoca'ya da ilet (WhatsApp)</a><a class="dugme ince" href="workshop.ics">Takvimime ekle</a><button class="dugme ince" id="yeniden" type="button">Başka bir veliyi kaydet</button></div>
 <div id="kapali" hidden><h2>Kayıtlar kapandı</h2><p>Son kayıt tarihi 1 Ocak 2027 idi. Sorularınız için Özgün Hoca'yı arayabilirsiniz.</p></div>
 </section>
 
@@ -211,7 +211,7 @@ function bekle(ms){return new Promise(function(r){setTimeout(r,ms)})}
 async function yolla(id,p){var f={};Object.keys(p).forEach(function(k){f[k]={stringValue:p[k]}});
  for(var d=0;;d++){var y,ac=new AbortController(),z=setTimeout(function(){ac.abort()},12000);
   try{y=await fetch(KOL+'?documentId='+id,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({fields:f}),signal:ac.signal})}catch(e){y=null}finally{clearTimeout(z)}
-  if(y&&(y.ok||y.status===409))return;if(d>=2)throw new Error('gonderilemedi');await bekle(900*(d+1))}}
+  if(y&&y.ok)return;if(y&&y.status===409){var c=await y.json().catch(function(){return{}});if(!c.error||c.error.status!=='ABORTED')return}if(d>=2)throw new Error('gonderilemedi');await bekle(900*(d+1))}}
 var kimlik='',icerik='';
 $('form').addEventListener('submit',async function(ev){ev.preventDefault();var ilk='';SIRA.forEach(function(a){if(!goster(a)&&!ilk)ilk=a});
  if(ilk){var e=ilk==='kisi'?document.querySelector('[name=kisi]'):$(ilk);e.focus({preventScroll:true});(ilk==='kisi'?$('e-kisi'):document.querySelector('label[for='+ilk+']')).scrollIntoView({block:'center'});return}
@@ -220,9 +220,10 @@ $('form').addEventListener('submit',async function(ev){ev.preventDefault();var i
  /* aynı bilgiler yeniden denenirse aynı kimlik kullanılır: çift kayıt olmaz */
  if(ic!==icerik){icerik=ic;kimlik='k'+Array.from(crypto.getRandomValues(new Uint8Array(12)),function(x){return x.toString(16).padStart(2,'0')}).join('')}
  b.disabled=true;b.textContent='Gönderiliyor…';$('sorun').hidden=true;
+ var wa='https://wa.me/905376013280?text='+encodeURIComponent('Merhaba Özgün Hocam, 9 Ocak Veli Workshop\'una kayıt olmak istiyorum.\nVeli: '+o.veli+'\nTelefon: '+telGoster(o.tel)+'\nÖğrenci: '+o.cocuk+' ('+o.sinif+')\nKatılacak: '+o.kisi+' veli');$('wp').href=wa;$('wp2').href=wa.replace(encodeURIComponent('kayıt olmak istiyorum'),encodeURIComponent('kayıt oldum'));
  try{o.zaman=Date.now();await yolla(kimlik,await sifrele(o));
   $('ozet').textContent=o.veli+' · '+o.kisi+' veli · '+o.cocuk+' ('+o.sinif+')';$('form').hidden=true;$('tamam').hidden=false;$('tamam').focus({preventScroll:true});$('kayit').scrollIntoView({block:'start'})
- }catch(e){$('wp').href='https://wa.me/905376013280?text='+encodeURIComponent('Merhaba Özgün Hocam, 9 Ocak Veli Workshop\'una kayıt olmak istiyorum.\nVeli: '+o.veli+'\nTelefon: '+telGoster(o.tel)+'\nÖğrenci: '+o.cocuk+' ('+o.sinif+')\nKatılacak: '+o.kisi+' veli');$('sorun').hidden=false;$('sorun').scrollIntoView({block:'center'})}
+ }catch(e){$('sorun').hidden=false;$('sorun').scrollIntoView({block:'center'})}
  b.disabled=false;b.textContent='Kaydımı gönder'});
 $('yeniden').onclick=function(){$('form').reset();icerik='';boya();$('tamam').hidden=true;$('form').hidden=false;$('kayit').scrollIntoView({block:'start'})};
 </script></body></html>
