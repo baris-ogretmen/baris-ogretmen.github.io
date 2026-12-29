@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-pgcoXI5fZlNV28VoB2JMESKF91adlMSvSEvnjikqdLY=';style-src 'unsafe-inline';img-src data:;font-src data:;connect-src 'self' https://firestore.googleapis.com https://docs.google.com;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-eX6vrseCDdM8M7axS0fosW6jgOyRG05QVy9juwvSUoA=';style-src 'unsafe-inline';img-src data:;font-src data:;connect-src 'self' https://firestore.googleapis.com https://docs.google.com;base-uri 'none';form-action 'none'">
 <title>Değişim Koleji · Bursluluk Sınavı Başvurusu</title>
 <meta name="description" content="16 Ocak Cumartesi bursluluk sınavı başvuru formu. 3, 4, 5, 6 ve 7. sınıflar. Son başvuru 14 Ocak Perşembe 17.00.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0e3b23"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
@@ -107,8 +107,8 @@ footer{max-width:600px;margin:28px auto 0;padding:18px 6px 0;color:var(--soluk);
  <form class="form" id="form" novalidate>
   <p class="onceki" id="onceki" hidden></p>
   <p class="selam"><b>Sayın velimiz, sevgili öğrencimiz</b>Bu form 16 Ocak Cumartesi tarihinde yapacağımız bursluluk sınavı başvurusu için oluşturulmuştur. Aşağıdaki forma bilgileri eksiksiz doldurunuz. Form tarafımıza iletildiğinde sınav kaydınız yapılmış olacaktır.</p>
-  <label for="ad">Öğrencinin Adı Soyadı</label><input type="text" id="ad" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="h-ad"><p class="hata" id="h-ad" hidden></p>
-  <label for="vtel">Veli Cep Numarası</label><input type="tel" id="vtel" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" aria-describedby="h-vtel"><p class="hata" id="h-vtel" hidden></p>
+  <label for="ad">Öğrencinin Adı Soyadı</label><input type="text" id="ad" aria-required="true" maxlength="60" autocomplete="off" autocapitalize="words" spellcheck="false" aria-describedby="h-ad"><p class="hata" id="h-ad" hidden></p>
+  <label for="vtel">Veli Cep Numarası</label><input type="tel" id="vtel" aria-required="true" maxlength="20" autocomplete="tel" inputmode="tel" placeholder="05xx xxx xx xx" aria-describedby="h-vtel"><p class="hata" id="h-vtel" hidden></p>
   <label for="otel">Öğrenci Cep Numarası <small>(isteğe bağlı)</small></label><input type="tel" id="otel" maxlength="20" autocomplete="off" inputmode="tel" placeholder="05xx xxx xx xx" aria-describedby="h-otel"><p class="hata" id="h-otel" hidden></p>
   <fieldset id="sinif" aria-describedby="h-sinif"><legend>Sınıf Seviyesi</legend><div class="siniflar" id="siniflar"></div></fieldset><p class="sinifbilgi" id="sinifbilgi" aria-live="polite" hidden></p><p class="hata" id="h-sinif" hidden></p>
   <fieldset id="seans" aria-describedby="h-seans"><legend>Sınav Seansı <small>16 Ocak Cumartesi</small></legend><div class="siniflar uc" id="seanslar"></div></fieldset><p class="hata" id="h-seans" hidden></p>
@@ -117,7 +117,7 @@ footer{max-width:600px;margin:28px auto 0;padding:18px 6px 0;color:var(--soluk);
    <details><summary>Bilgileriniz nasıl korunur?</summary><ul>
    <li>Yalnızca yukarıdaki sorular sorulur. Cevaplarınız sınav kaydını yapmak ve sınavla ilgili size ulaşmak için kullanılır.</li>
    <li>Başvurunuz iki yere kaydedilir: okulun Google Formuna ve yalnızca okuldaki yetkililerin anahtarıyla açılan şifreli bir kayda. İkisi de sunucuları yurt dışında olabilen Google hizmetlerinde durur.</li>
-   <li>Yarım kalan form en fazla bir gün yalnızca bu telefonda saklanır, gönderilince silinir.</li>
+   <li>Gönderilmemiş form yalnızca bu telefonda durur; bir gün sonra sayfa yeniden açıldığında silinir. Gönderilince telefonda yalnızca başvuru numarası, sınıf ve çift başvuruyu fark etmeye yarayan bir işaret kalır.</li>
    <li>Nota sağlık bilgisi, kimlik numarası ya da şifre yazmayın.</li>
    <li>Bilgilerinizi öğrenmek, düzelttirmek veya sildirmek için <span id="kvkk-kime">Değişim Koleji yönetimine</span> başvurabilirsiniz.</li></ul></details></div>
   <div class="uyari" id="uyari" role="alert" hidden></div>
@@ -155,11 +155,11 @@ async function istek(uc,govde,ms){const c=new AbortController,z=setTimeout(()=>c
   let j=null;try{j=await y.json()}catch(e){}return{kod:y.status,j}}catch(e){return{kod:0,j:null}}finally{clearTimeout(z)}}
 /* Cihaz deposu: kendi adıyla ayrı bir IndexedDB; localStorage kullanılmaz */
 const Depo={ac(){return this.p||(this.p=new Promise((t,r)=>{const q=indexedDB.open(DEPO_ADI,1);q.onupgradeneeded=()=>q.result.createObjectStore('d');q.onsuccess=()=>t(q.result);q.onerror=()=>r(q.error);setTimeout(()=>r(new Error('depo')),4000)}))},
- async is(m,f){try{const d=await this.ac();return await new Promise((t,r)=>{const x=d.transaction('d',m),s=f(x.objectStore('d'));x.oncomplete=()=>t(s&&s.result);x.onerror=x.onabort=()=>r(x.error)})}catch(e){return undefined}},
- al(k){return this.is('readonly',s=>s.get(k))},koy(k,v){return this.is('readwrite',s=>(s.put(v,k),{result:true}))},sil(k){return this.is('readwrite',s=>s.delete(k))}};
-const sade=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^a-z0-9]+/g,' ').trim();
+ async is(m,f){try{const d=await this.ac();return await new Promise((t,r)=>{const x=d.transaction('d',m),s=f(x.objectStore('d'));x.oncomplete=()=>t(s&&s.result);x.onerror=x.onabort=()=>r(x.error)})}catch(e){this.p=null;return undefined}},
+ al(k){return this.is('readonly',s=>s.get(k))},koy(k,v){return this.is('readwrite',s=>(s.put(v,k),{result:true}))},sil(k){return this.is('readwrite',s=>s.delete(k))},adlar(){return this.is('readonly',s=>s.getAllKeys())}};
+const sade=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFKD').replace(/[\u0300-\u036f]/g,'').replace(/ı/g,'i').replace(/[^\p{L}\p{N}]+/gu,' ').trim();
 
-const SURE={3:90,4:90,5:90,6:120,7:120},GUN=864e5;let FARK=0,BEKLEYEN=null,CALISIYOR=false,DENEME=0,ZAMAN=0,SONVERI=null,KAPALI=false,CIFTONAY='';
+const SURE={3:90,4:90,5:90,6:120,7:120},GUN=864e5;let FARK=0,BEKLEYEN=null,CALISIYOR=false,DENEME=0,ZAMAN=0,SONVERI=null,KAPALI=false,CIFTONAY='',KUYRUK=[],SAKLI=true,SONQ=null,SAATP=null;
 const simdi=()=>Date.now()+FARK,el=(t,c,m)=>{const e=document.createElement(t);if(c)e.className=c;if(m!=null)e.textContent=m;return e};
 for(const s in SURE){const l=el('label'),i=el('input'),p=el('span');i.type='radio';i.name='sinif';i.value=s;p.append(el('b','',s),'. sınıf');l.append(i,p);$('siniflar').append(l)}
 for(const s of['10.00','12.00','14.00']){const l=el('label'),i=el('input'),p=el('span');i.type='radio';i.name='seans';i.value=s;p.append(el('b','',s));l.append(i,p);$('seanslar').append(l)}
@@ -184,7 +184,7 @@ function sinifYaz(){const s=secili('sinif');$('sinifbilgi').hidden=!s;$('sinifbi
 function doldur(o){for(const a of['ad','vtel','otel','not'])$(a).value=o[a]||'';document.querySelectorAll('[type=radio]').forEach(r=>r.checked=r.value===o[r.name]);sinifYaz()}
 const uyari=(b,m)=>{const u=$('uyari');u.replaceChildren(el('b','',b),m||'');u.hidden=!b};
 const iz=async(o,tuz)=>b64(await crypto.subtle.digest('SHA-256',yazi.encode(tuz+'|'+sade(o.ad)+'|'+o.sinif)));
-$('form').addEventListener('submit',async e=>{e.preventDefault();if(CALISIYOR||BEKLEYEN)return;uyari('');
+$('form').addEventListener('submit',async e=>{e.preventDefault();if(CALISIYOR||BEKLEYEN)return;uyari('');CALISIYOR=true;await SAATP;CALISIYOR=false;
  const o=oku(),kotu=Object.keys(KURAL).filter(a=>!denetle(a,o[a]));
  if(kotu.length){const g=document.querySelector('[name='+kotu[0]+']')||$(kotu[0]);g.focus();g.scrollIntoView({block:'center'});return}
  if(simdi()>=SON)return kapat();
@@ -193,8 +193,8 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();if(CALISIYOR||B
   if(cift&&CIFTONAY!==cift.no){CIFTONAY=cift.no;uyari('Bu öğrenci için başvurunuz zaten alındı.','Başvuru numaranız '+cift.no+'. Yeniden göndermeniz gerekmez. Bilgi değiştiyse Gönder’e bir kez daha basın.');return}
   const id=rastgele(22),tuz=rastgele(12);SONVERI=o;
   const k={s:1,ad:o.ad,vtel:telOku(o.vtel),otel:o.otel?telOku(o.otel):'',sinif:o.sinif,seans:o.seans,not:o.not};
-  BEKLEYEN={id,f:[await sifrele(id,{...k,g:0}),await sifrele(id,{...k,g:1})],g:0,q:formVeri(k),z:simdi(),sinif:o.sinif,seans:o.seans,tuz,iz:await iz(o,tuz)};
-  await Depo.koy('bekleyen',BEKLEYEN);DENEME=0}
+  BEKLEYEN={id,f:[await sifrele(id,{...k,g:0}),await sifrele(id,{...k,g:1})],g:0,gd:0,q:formVeri(k),z:simdi(),sinif:o.sinif,seans:o.seans,tuz,iz:await iz(o,tuz)};
+  if(SONQ&&SONQ.q===BEKLEYEN.q)BEKLEYEN.g=SONQ.g;await sakla(BEKLEYEN);DENEME=0}
  catch(x){BEKLEYEN=null;uyari('Bu tarayıcıda gönderilemedi.','Sayfayı Safari ya da Chrome ile açıp yeniden deneyin.');return}
  finally{CALISIYOR=false;dugme(false)}
  yolla()});
@@ -203,28 +203,29 @@ $('form').addEventListener('submit',async e=>{e.preventDefault();if(CALISIYOR||B
 const GF='https://docs.google.com/forms/d/e/1FAIpQLSe4ghe_oJ5LrE7ON2ua_wNhISnGtGiM6HDvhLr3gSUArsUmwA/';
 const telYaz=t=>/^0\d{10}$/.test(t)?t.replace(/(\d{4})(\d{3})(\d{2})(\d{2})/,'$1 $2 $3 $4'):t;
 function formVeri(o){const p=new URLSearchParams({'entry.439844266':o.ad,'entry.565424076':telYaz(o.vtel),'entry.1639482564':o.sinif+'. Sınıf','entry.164155466':'16 Ocak Cumartesi '+o.seans});if(o.otel)p.set('entry.2005177974',telYaz(o.otel));if(o.not)p.set('entry.368072157',o.not);return p.toString()}
-/* 1 = Google'a ulaştı (cevabı okunamaz), 0 = ulaşmadı, -1 = belli değil; belli değilse çift yanıt olmasın diye yinelenmez */
-async function googleYolla(q){const c=new AbortController;let s=0;const z=setTimeout(()=>{s=1;c.abort()},8000);
+const sakla=async b=>{SAKLI=!!(await Depo.koy('b:'+b.id,b))};
+/* 1 = Google'a gitti (cevabı okunamaz), 0 = bağlantı koptu, -1 = belli değil; belli değilse çift yanıt olmasın diye yinelenmez */
+async function googleYolla(q){const c=new AbortController;let s=0;const z=setTimeout(()=>{s=1;c.abort()},6000);
  try{await fetch(GF+'formResponse',{method:'POST',mode:'no-cors',credentials:'omit',referrerPolicy:'no-referrer',headers:{'Content-Type':'application/x-www-form-urlencoded;charset=UTF-8'},body:q+'&fvv=1&pageHistory=0&submit=Submit',signal:c.signal});return 1}catch(e){return s?-1:0}finally{clearTimeout(z)}}
 function dugme(m){$('gonder').disabled=m;$('gonder').textContent=m?'Gönderiliyor…':'Gönder'}
 /* Gönderme: aynı kimlikle tekrarlanır, bu yüzden iki kez yazılmaz. "Alındı" yalnız sunucu onaylayınca denir. */
-async function yolla(){if(!BEKLEYEN||CALISIYOR)return;CALISIYOR=true;clearTimeout(ZAMAN);DENEME++;dugme(true);if(!$('durum-kutu').hidden)beklemeCiz(true);
- const b=BEKLEYEN;for(let n=0;!b.g&&n<3;n++){if(n)await new Promise(t=>setTimeout(t,900));b.g=await googleYolla(b.q);if(b.g)await Depo.koy('bekleyen',b);else if(navigator.onLine===false)break}
- const y=await istek(':commit',{writes:[yeniBelge(b.id,b.f[b.g===1?1:0])]});CALISIYOR=false;dugme(false);
+async function yolla(){if(!BEKLEYEN||CALISIYOR)return;CALISIYOR=true;clearTimeout(ZAMAN);DENEME++;const b=BEKLEYEN;dugme(true);if(!$('durum-kutu').hidden)beklemeCiz(true);
+ while(!b.g&&b.gd<2&&navigator.onLine!==false){if(b.gd)await new Promise(t=>setTimeout(t,900));b.g=-1;await sakla(b);b.g=await googleYolla(b.q);if(!b.g)b.gd++;await sakla(b)}
+ const y=await istek(':commit',{writes:[yeniBelge(b.id,b.f[b.g===1?1:0])]});dugme(false);if(!y.kod&&b.gd){b.gd--;await sakla(b)}
  const tamam=y.kod===200&&y.j&&y.j.commitTime,vardi=y.kod===409&&y.j&&y.j.error&&y.j.error.status==='ALREADY_EXISTS';
- if(tamam||vardi){const gec=tamam&&Date.parse(y.j.commitTime)>=SON,al=(await Depo.al('alinan'))||[];if(!al.some(x=>x.id===b.id))al.push({id:b.id,no:noYap(b.id),sinif:b.sinif,tuz:b.tuz,iz:b.iz});
-  BEKLEYEN=null;await Depo.koy('alinan',al.slice(-20));await Depo.sil('bekleyen');await Depo.sil('taslak');return alindi(b,gec)}
- if(y.kod>=400&&y.kod<500&&![408,409,429].includes(y.kod)){BEKLEYEN=null;await Depo.sil('bekleyen');$('durum-kutu').hidden=true;$('form').hidden=false;const t=await Depo.al('taslak');if(!SONVERI&&t)doldur(t);
+ if(tamam||vardi){const gec=(tamam?Date.parse(y.j.commitTime):simdi())>=SON,al=(await Depo.al('alinan'))||[];if(!al.some(x=>x.id===b.id))al.push({id:b.id,no:noYap(b.id),sinif:b.sinif,tuz:b.tuz,iz:b.iz});
+  await Depo.koy('alinan',al.slice(-20));await Depo.sil('b:'+b.id);await Depo.sil('taslak');SONQ=null;BEKLEYEN=KUYRUK.shift()||null;CALISIYOR=false;alindi(b,gec);if(BEKLEYEN){DENEME=0;setTimeout(yolla,2500)}return}
+ if(y.kod>=400&&y.kod<500&&![408,409,429].includes(y.kod)){SONQ={q:b.q,g:b.g};await Depo.sil('b:'+b.id);BEKLEYEN=null;CALISIYOR=false;$('durum-kutu').hidden=true;$('form').hidden=false;const t=await Depo.al('taslak');if(!SONVERI&&t)doldur(t);
   return uyari('Başvurunuz alınamadı.','Kayıt sistemi şu an kabul etmiyor. Bilgileriniz formda duruyor, biraz sonra yeniden deneyin.')}
- if(DENEME===1&&y.kod!==429){ZAMAN=setTimeout(yolla,1200);return}
+ CALISIYOR=false;if(DENEME===1&&y.kod!==429){ZAMAN=setTimeout(yolla,1200);return}
  beklemeCiz(false);ZAMAN=setTimeout(yolla,Math.min(60000,4000*DENEME))}
 function goster(...x){const k=$('durum-kutu');$('form').hidden=true;k.replaceChildren(...x);const ilk=k.hidden;k.hidden=false;return ilk}
 const tik=d=>{const t=el('div','tik');t.innerHTML='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';return t};
 const baslik=m=>{const h=el('h2','durumbaslik',m);h.tabIndex=-1;return h};
 function dugmeYap(m,c,f){const b=el('button',c,m);b.type='button';b.onclick=f;return b}
-function beklemeCiz(dener){const h=baslik('Başvurunuz henüz okula ulaşmadı'),p=el('p','','Ulaştığını doğrulayamadık. Bilgileriniz bu telefonda duruyor, bağlantı gelince kendiliğinden gönderilecek. “Başvurunuz alındı” yazısını görene kadar sayfayı kapatmayın.');
+function beklemeCiz(dener){const gitti=BEKLEYEN&&BEKLEYEN.g===1,h=baslik(gitti?'Başvurunuz doğrulanıyor':'Başvurunuz henüz okula ulaşmadı'),p=el('p','',(gitti?'Bilgileriniz gönderildi ama kayıt onayı henüz gelmedi. ':'Ulaştığını doğrulayamadık. ')+(SAKLI?'Bilgileriniz bu telefonda duruyor, kendiliğinden yeniden denenecek. Sayfayı kapatırsanız daha sonra yeniden açın, kaldığı yerden devam eder.':'“Başvurunuz alındı” yazısını görene kadar bu sayfayı kapatmayın, kapatırsanız bilgiler silinir.'));
  const g=dugmeYap(dener?'Gönderiliyor…':'Şimdi yeniden dene','gonder',yolla);g.disabled=dener;const n=[tik('M12 6v7M12 18v.01'),h,p,g];
- if(DENEME>2){const a=el('a','ikincil','Okulun Google Formunu aç');a.href=GF+'viewform?usp=pp_url&'+BEKLEYEN.q;a.target='_blank';a.rel='noopener noreferrer';n.push(el('p','','Uzun sürerse aynı bilgilerle okulun Google Formunu açıp oradan da gönderebilirsiniz.'),a)}
+ if(DENEME>2&&!gitti){const a=el('a','ikincil','Okulun Google Formunu aç');a.href=GF+'viewform?usp=pp_url&'+BEKLEYEN.q;a.target='_blank';a.rel='noopener noreferrer';n.push(el('p','','Uzun sürerse aynı bilgilerle okulun Google Formunu açıp oradan da gönderebilirsiniz.'),a)}
  if(TELEFON){const q=el('p','','Uzun süre ulaşmazsa okulu arayın: ');q.append(telBag());n.push(q)}
  if(goster(...n)){h.focus({preventScroll:true});$('kart').scrollIntoView()}$('durum-kutu').classList.add('bekle')}
 function alindi(b,gec){$('durum-kutu').classList.remove('bekle');const h=baslik('Başvurunuz alındı'),o=SONVERI&&SONVERI.sinif===b.sinif?SONVERI:null,bi=el('div','bilet'),no=el('div','no'),dl=el('dl');
@@ -235,11 +236,11 @@ function alindi(b,gec){$('durum-kutu').classList.remove('bekle');const h=baslik(
  goster(...n);h.focus({preventScroll:true});$('kart').scrollIntoView()}
 async function oncekiYaz(){const al=(await Depo.al('alinan'))||[];$('onceki').hidden=!al.length;if(al.length)$('onceki').textContent='Bu telefondan alınan başvuru: '+al.map(x=>x.no+' ('+x.sinif+'. sınıf)').join(', ')}
 async function kapat(){KAPALI=true;$('git').hidden=true;$('sayac').hidden=true;if(BEKLEYEN||!$('durum-kutu').hidden&&!$('durum-kutu').dataset.kapali)return;
- const h=baslik('Başvurular sona erdi'),n=[h,el('p','','Bursluluk sınavı için son başvuru 14 Ocak Perşembe saat 17.00’daydı.')];if(TELEFON){const q=el('p','','Sorularınız için: ');q.append(telBag());n.push(q)}
+ const h=baslik('Başvurular sona erdi'),n=[h,el('p','','Bursluluk sınavı için son başvuru zamanı 14 Ocak Perşembe, saat 17.00 idi.')];if(TELEFON){const q=el('p','','Sorularınız için: ');q.append(telBag());n.push(q)}
  const al=(await Depo.al('alinan'))||[];if(al.length)n.push(el('p','onceki','Bu telefondan alınan başvuru: '+al.map(x=>x.no+' ('+x.sinif+'. sınıf)').join(', ')));goster(...n);$('durum-kutu').dataset.kapali='1';Depo.sil('taslak')}
-function say(){const k=SON-simdi();if(k<=0){if(!KAPALI)kapat();return}$('s-g').textContent=Math.floor(k/GUN);$('s-s').textContent=Math.floor(k%GUN/36e5);$('s-d').textContent=Math.floor(k%36e5/6e4)}
+function say(){const k=SON-simdi();if(k<=0){if(!KAPALI)kapat();return}if(KAPALI){KAPALI=false;$('git').hidden=$('sayac').hidden=false;if($('durum-kutu').dataset.kapali){delete $('durum-kutu').dataset.kapali;$('durum-kutu').hidden=true;$('form').hidden=false}}$('s-g').textContent=Math.floor(k/GUN);$('s-s').textContent=Math.floor(k%GUN/36e5);$('s-d').textContent=Math.floor(k%36e5/6e4)}
 /* Telefonun saati yanlış olsa da kapanış sunucu saatine göre */
-async function saatAl(){try{const a=Date.now(),y=await fetch(location.pathname+'?z='+a,{method:'HEAD',cache:'no-store'}),t=Date.parse(y.headers.get('Date'));if(t)FARK=t+500-(a+Date.now())/2;if(Math.abs(FARK)<3000)FARK=0}catch(e){}say()}
+async function saatAl(){const c=new AbortController,z=setTimeout(()=>c.abort(),5000);try{const a=Date.now(),y=await fetch(location.pathname+'?z='+a,{method:'HEAD',cache:'no-store',signal:c.signal}),t=Date.parse(y.headers.get('Date'));if(t)FARK=t+500-(a+Date.now())/2;if(Math.abs(FARK)<3000)FARK=0}catch(e){}clearTimeout(z);say()}
 addEventListener('online',()=>BEKLEYEN&&yolla());document.addEventListener('visibilitychange',()=>{if(document.hidden)return;say();if(BEKLEYEN)yolla()});
-(async()=>{const b=await Depo.al('bekleyen');if(b){BEKLEYEN=b;beklemeCiz(true);yolla()}else{const t=await Depo.al('taslak');if(t){if(Date.now()-t.z<GUN){if(!$('ad').value&&!$('vtel').value)doldur(t)}else Depo.sil('taslak')}oncekiYaz()}await saatAl();setInterval(say,1000)})();
+(async()=>{SAATP=saatAl();for(const k of(await Depo.adlar())||[])if(String(k).startsWith('b:')){const b=await Depo.al(k);if(b)KUYRUK.push(b)}if(KUYRUK.length){BEKLEYEN=KUYRUK.shift();beklemeCiz(true);yolla()}else{const t=await Depo.al('taslak');if(t){if(Date.now()-t.z<GUN){if(!$('ad').value&&!$('vtel').value)doldur(t)}else Depo.sil('taslak')}oncekiYaz()}await SAATP;setInterval(say,1000)})();
 </script></body></html>
