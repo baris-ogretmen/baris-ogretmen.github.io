@@ -1,7 +1,7 @@
 <!DOCTYPE html>
 <html lang="tr"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-eX6vrseCDdM8M7axS0fosW6jgOyRG05QVy9juwvSUoA=';style-src 'unsafe-inline';img-src data:;font-src data:;connect-src 'self' https://firestore.googleapis.com https://docs.google.com;base-uri 'none';form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none';script-src 'sha256-c6ce5m02ejj4cY4PGOBaU3sWh8imUennTv5l4EjTgQY=';style-src 'unsafe-inline';img-src data:;font-src data:;connect-src 'self' https://firestore.googleapis.com https://docs.google.com;base-uri 'none';form-action 'none'">
 <title>Değişim Koleji · Bursluluk Sınavı Başvurusu</title>
 <meta name="description" content="16 Ocak Cumartesi bursluluk sınavı başvuru formu. 3, 4, 5, 6 ve 7. sınıflar. Son başvuru 14 Ocak Perşembe 17.00.">
 <meta name="robots" content="noindex"><meta name="theme-color" content="#0e3b23"><meta name="referrer" content="no-referrer"><meta name="format-detection" content="telephone=no">
@@ -18,12 +18,12 @@
 :root{--koyu:#0e3b23;--koyu2:#0a2e1b;--yesil:#2f7d43;--marka:#3f9150;--misket:#8bc34a;--isik:#cdf07f;--kagit:#f3f8ec;--murekkep:#14281b;--soluk:#4d6354;--cizgi:#cfdcc8;--hata:#b3261e}
 *{box-sizing:border-box}[hidden]{display:none!important}
 html{-webkit-text-size-adjust:100%;scroll-behavior:smooth;scroll-padding-top:20px}
-body{margin:0;background:var(--koyu);color:var(--murekkep);font:400 17px/1.5 Figtree,system-ui,sans-serif}
-button,input{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
+body{margin:0;background:var(--kagit);color:var(--murekkep);font:400 17px/1.5 Figtree,system-ui,sans-serif}
+button,input,textarea{font:inherit;color:inherit}button{cursor:pointer;touch-action:manipulation}
 :focus-visible{outline:3px solid var(--isik);outline-offset:3px;border-radius:10px}
 .form :focus-visible{outline-color:var(--marka)}
 h1,h2,.sayi{font-family:"Bricolage Grotesque",Figtree,sans-serif;font-weight:800;text-wrap:balance}
-.ust{position:relative;color:#fff;padding:calc(18px + env(safe-area-inset-top)) 22px 96px;overflow:hidden;overflow:clip;isolation:isolate}
+.ust{position:relative;color:#fff;background:var(--koyu);padding:calc(18px + env(safe-area-inset-top)) 22px 96px;overflow:hidden;overflow:clip;isolation:isolate}
 .sarmal{position:absolute;z-index:-1;width:620px;right:-260px;top:-60px;color:var(--marka);opacity:.55}
 .sarmal path{fill:none;stroke:currentColor;stroke-width:15;stroke-linecap:round;stroke-dasharray:1;animation:ciz 1.8s .1s both cubic-bezier(.3,.7,.2,1)}
 @keyframes ciz{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
@@ -46,8 +46,8 @@ h1{margin:0;font-size:clamp(47px,14.2vw,84px);line-height:.94;letter-spacing:-.0
 .form{padding:24px 22px 26px}
 .selam{margin:0 0 6px;font-size:16px}.selam b{display:block;font-size:19px;margin-bottom:4px}
 h2{margin:26px 0 0;font-size:25px;line-height:1.15;letter-spacing:-.02em}
-textarea{resize:vertical;line-height:1.4}label small,legend small{font-weight:500;font-size:15px;color:var(--soluk)}label,legend{display:block;font-weight:700;margin:18px 0 6px;padding:0}
-fieldset{border:0;margin:0;padding:0;min-width:0}
+textarea{resize:vertical;line-height:1.4}label small,legend small{font-weight:500;font-size:15px;color:var(--soluk)}label,legend{display:block;font-weight:700;margin:20px 0 6px;padding:0}legend{margin-top:0}
+fieldset{border:0;margin:20px 0 0;padding:0;min-width:0}
 input[type=text],input[type=tel],textarea{display:block;width:100%;min-height:56px;padding:12px 16px;font-size:18px;background:#fff;border:2px solid #b9cbb4;border-radius:14px;appearance:none;-webkit-appearance:none}
 input::placeholder{color:#6c7f70}
 input[type=text]:focus,input[type=tel]:focus,textarea:focus{border-color:var(--marka);outline:3px solid #3f915040;outline-offset:0;border-radius:14px}
@@ -89,7 +89,7 @@ input[type=text]:focus,input[type=tel]:focus,textarea:focus{border-color:var(--m
 footer{max-width:600px;margin:28px auto 0;padding:18px 6px 0;color:var(--soluk);font-size:15px;border-top:1.5px solid var(--cizgi)}
 @media(min-width:980px){
  body{min-height:100vh;display:grid;grid-template-columns:minmax(0,1fr) minmax(560px,1fr);background:var(--kagit)}
- .ust{background:var(--koyu);position:sticky;top:0;height:100vh;height:100svh;min-height:620px;display:grid;align-items:center;padding:34px 60px}
+ .ust{position:sticky;top:0;height:100vh;height:100svh;min-height:620px;display:grid;align-items:center;padding:34px 60px}
  .sarmal{width:900px;right:-330px;top:-40px}.ic{max-width:520px;margin:0 0 0 auto}.logo{width:132px}h1{font-size:clamp(64px,6.4vw,92px)}
  .git{display:none}.alt{padding:44px 44px 60px}.kart{top:0;margin:0 0 34px}.sinav,footer{margin-left:0;margin-right:auto}}
 @media(max-width:350px){.siniflar{gap:5px}.siniflar span{font-size:13px}.rozet{width:128px}.sayac{gap:8px}}
@@ -161,7 +161,7 @@ const sade=s=>String(s||'').toLocaleLowerCase('tr').normalize('NFKD').replace(/[
 
 const SURE={3:90,4:90,5:90,6:120,7:120},GUN=864e5;let FARK=0,BEKLEYEN=null,CALISIYOR=false,DENEME=0,ZAMAN=0,SONVERI=null,KAPALI=false,CIFTONAY='',KUYRUK=[],SAKLI=true,SONQ=null,SAATP=null;
 const simdi=()=>Date.now()+FARK,el=(t,c,m)=>{const e=document.createElement(t);if(c)e.className=c;if(m!=null)e.textContent=m;return e};
-for(const s in SURE){const l=el('label'),i=el('input'),p=el('span');i.type='radio';i.name='sinif';i.value=s;p.append(el('b','',s),'. sınıf');l.append(i,p);$('siniflar').append(l)}
+for(const s in SURE){const l=el('label'),i=el('input'),p=el('span');i.type='radio';i.name='sinif';i.value=s;i.setAttribute('aria-label',s+'. sınıf');p.append(el('b','',s),'sınıf');l.append(i,p);$('siniflar').append(l)}
 for(const s of['10.00','12.00','14.00']){const l=el('label'),i=el('input'),p=el('span');i.type='radio';i.name='seans';i.value=s;p.append(el('b','',s));l.append(i,p);$('seanslar').append(l)}
 const telSade=t=>String(t).replace(/[^\d+]/g,'');
 if(YER)$('okulbilgi').append(el('p','','Sınav yeri: '+YER));
